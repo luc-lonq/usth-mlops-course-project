@@ -12,12 +12,6 @@ dist/
 
 .env
 
-# data
-data/raw/*
-!data/raw/.gitkeep
-!data/raw/*.dvc
-!data/raw/.gitignore
-data/processed/
 *.pkl
 *.joblib
 
