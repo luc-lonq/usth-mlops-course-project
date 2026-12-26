@@ -36,6 +36,17 @@ dvc pull
 
 To switch version: `git checkout data-v1 && dvc checkout`.
 
+## Rebuild everything
+
+```bash
+dvc repro            # runs only the stages whose inputs changed
+dvc repro --force    # runs everything again (2 to 5 minutes on a laptop CPU)
+dvc metrics show     # results of the three models
+```
+
+The stages are in `dvc.yaml`: `prepare`, `features`, `train` and `evaluate`. The metrics and figures
+are in `reports/`.
+
 ## Configuration
 
 Every parameter is in `conf/` (Hydra), with one file per model. Change a value from the command line:
