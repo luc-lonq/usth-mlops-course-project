@@ -35,3 +35,18 @@ dvc pull
 | `data-v2` | without the repeated texts, 2,124 articles (`scripts/make_data_v2.py`) |
 
 To switch version: `git checkout data-v1 && dvc checkout`.
+
+## Configuration
+
+Every parameter is in `conf/` (Hydra), with one file per model. Change a value from the command line:
+
+```bash
+python -m newsclf.prepare
+python -m newsclf.features
+python -m newsclf.train model=logreg model.C=2
+python -m newsclf.train --multirun model=naive_bayes model.alpha=0.01,0.1,1
+python -m newsclf.train model=lstm
+```
+
+Each run is saved in its own folder, under `outputs/` or `multirun/`, with its resolved configuration
+in `.hydra/`.
