@@ -1,0 +1,30 @@
+defaults:
+  - _self_
+  - model: logreg
+
+seed: 42
+
+data:
+  raw_path: data/raw/bbc-text.csv
+  processed_dir: data/processed
+  features_dir: data/features
+  test_size: 0.25
+  labels: [business, entertainment, politics, sport, tech]
+
+preprocess:
+  method: lemma
+  min_length: 2
+  nltk_dir: .nltk_data
+  # Stop words we keep, as in the original scripts.
+  keep_words: [my, can, "no", why, through, herself, she, he, himself, you, myself, not, here,
+    some, do, does, did, will, should]
+
+# TF-IDF settings
+features:
+  ngram_max: 2
+  min_df: 1
+  max_df: 1.0
+  sublinear_tf: true
+
+output_dir: ${hydra:runtime.output_dir}
+reports_dir: ${output_dir}
