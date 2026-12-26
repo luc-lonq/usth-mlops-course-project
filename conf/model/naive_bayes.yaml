@@ -1,0 +1,3 @@
+name: naive_bayes
+alpha: 1.0
+cv_folds: 10
