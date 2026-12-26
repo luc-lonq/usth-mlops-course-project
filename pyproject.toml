@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newsclf"
+version = "0.1.0"
+description = "MLOps chain for BBC news classification"
+readme = "README.md"
+requires-python = "==3.12.*"
+# Exact versions are pinned in requirements.txt (make lock).
+dependencies = [
+    "dvc",
+    "hydra-core",
+    "matplotlib",
+    "mlflow",
+    "nltk",
+    "pandas",
+    "scikit-learn",
+    "tensorflow",
+    "wordcloud",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["provided"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
