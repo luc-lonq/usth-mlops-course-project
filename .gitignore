@@ -21,6 +21,7 @@ mlartifacts/
 mlflow.db
 outputs/
 multirun/
+dvc_plots/
 models/
 
 .nltk_data/

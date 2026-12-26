@@ -1,0 +1,71 @@
+stages:
+  prepare:
+    cmd: python -m newsclf.prepare
+    deps:
+      - data/raw/bbc-text.csv
+      - src/newsclf/prepare.py
+      - src/newsclf/text.py
+    params:
+      - conf/config.yaml:
+          - seed
+          - data
+          - preprocess
+    outs:
+      - data/processed
+
+  features:
+    cmd: python -m newsclf.features
+    deps:
+      - data/processed
+      - src/newsclf/features.py
+    params:
+      - conf/config.yaml:
+          - features
+    outs:
+      - data/features
+
+  # One stage per model: train@logreg, train@naive_bayes, train@lstm.
+  # The LSTM does not use TF-IDF, so it does not depend on data/features.
+  train:
+    foreach:
+      logreg:
+        inputs: data/features
+      naive_bayes:
+        inputs: data/features
+      lstm:
+        inputs: data/processed
+    do:
+      cmd: python -m newsclf.train model=${key} output_dir=models/${key}
+      deps:
+        - data/processed
+        - ${item.inputs}
+        - src/newsclf/train.py
+        - src/newsclf/models.py
+      params:
+        - conf/config.yaml:
+            - seed
+        - conf/model/${key}.yaml:
+      outs:
+        - models/${key}
+
+  evaluate:
+    foreach:
+      - logreg
+      - naive_bayes
+      - lstm
+    do:
+      cmd: python -m newsclf.evaluate model=${item} output_dir=models/${item} reports_dir=reports
+      deps:
+        - data/processed
+        - models/${item}
+        - src/newsclf/evaluate.py
+      outs:
+        - reports/figures/${item}
+      metrics:
+        - reports/metrics/${item}.json:
+            cache: false
+      plots:
+        - reports/plots/${item}/confusion.csv:
+            template: confusion
+            x: actual
+            y: predicted

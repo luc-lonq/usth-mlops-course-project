@@ -1,0 +1,293 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m newsclf.prepare
+    deps:
+    - path: data/raw/bbc-text.csv
+      hash: md5
+      md5: b4d650461313850a9174855d5d31afac
+      size: 4827834
+    - path: src/newsclf/prepare.py
+      hash: md5
+      md5: c916d98117efaf969333a75081c3d799
+      size: 979
+    - path: src/newsclf/text.py
+      hash: md5
+      md5: 857b562cf6ffce3e4fd13fc23840c65b
+      size: 814
+    params:
+      conf/config.yaml:
+        data:
+          raw_path: data/raw/bbc-text.csv
+          processed_dir: data/processed
+          features_dir: data/features
+          test_size: 0.25
+          labels:
+          - business
+          - entertainment
+          - politics
+          - sport
+          - tech
+        preprocess:
+          method: lemma
+          min_length: 2
+          nltk_dir: .nltk_data
+          keep_words:
+          - my
+          - can
+          - no
+          - why
+          - through
+          - herself
+          - she
+          - he
+          - himself
+          - you
+          - myself
+          - not
+          - here
+          - some
+          - do
+          - does
+          - did
+          - will
+          - should
+        seed: 42
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+  features:
+    cmd: python -m newsclf.features
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: src/newsclf/features.py
+      hash: md5
+      md5: 1b6302e7a86ec7bcac13f385bc3fcdc6
+      size: 928
+    params:
+      conf/config.yaml:
+        features:
+          ngram_max: 2
+          min_df: 1
+          max_df: 1.0
+          sublinear_tf: true
+    outs:
+    - path: data/features
+      hash: md5
+      md5: 43f4d394f37570b7d954305af556ab20.dir
+      size: 11226861
+      nfiles: 2
+  train@logreg:
+    cmd: python -m newsclf.train model=logreg output_dir=models/logreg
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 43f4d394f37570b7d954305af556ab20.dir
+      size: 11226861
+      nfiles: 2
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: src/newsclf/models.py
+      hash: md5
+      md5: ccecc3332876540b97a2dbd3de634886
+      size: 3245
+    - path: src/newsclf/train.py
+      hash: md5
+      md5: 12389057448bcddc655a01ce98adf34a
+      size: 835
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/model/logreg.yaml:
+        C: 2
+        cv_folds: 10
+        max_iter: 1000
+        name: logreg
+    outs:
+    - path: models/logreg
+      hash: md5
+      md5: 64a6858e6ed7e354134b25cdf9b4dc05.dir
+      size: 18863151
+      nfiles: 3
+  train@naive_bayes:
+    cmd: python -m newsclf.train model=naive_bayes output_dir=models/naive_bayes
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 43f4d394f37570b7d954305af556ab20.dir
+      size: 11226861
+      nfiles: 2
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: src/newsclf/models.py
+      hash: md5
+      md5: ccecc3332876540b97a2dbd3de634886
+      size: 3245
+    - path: src/newsclf/train.py
+      hash: md5
+      md5: 12389057448bcddc655a01ce98adf34a
+      size: 835
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/model/naive_bayes.yaml:
+        alpha: 1.0
+        cv_folds: 10
+        name: naive_bayes
+    outs:
+    - path: models/naive_bayes
+      hash: md5
+      md5: 2a7085084d5879862c2c68ff30973fc8.dir
+      size: 29920672
+      nfiles: 3
+  train@lstm:
+    cmd: python -m newsclf.train model=lstm output_dir=models/lstm
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: src/newsclf/models.py
+      hash: md5
+      md5: ccecc3332876540b97a2dbd3de634886
+      size: 3245
+    - path: src/newsclf/train.py
+      hash: md5
+      md5: 12389057448bcddc655a01ce98adf34a
+      size: 835
+    params:
+      conf/config.yaml:
+        seed: 42
+      conf/model/lstm.yaml:
+        batch_size: 50
+        dense_units: 64
+        dropout: 0.5
+        emb_dim: 128
+        epochs: 10
+        max_len: 256
+        name: lstm
+        patience: 3
+        units: 64
+        val_size: 0.1
+        vocab_size: 15000
+    outs:
+    - path: models/lstm
+      hash: md5
+      md5: 91e9f50a1c76892e7fc47ed7ebd42922.dir
+      size: 24630589
+      nfiles: 3
+  evaluate@logreg:
+    cmd: python -m newsclf.evaluate model=logreg output_dir=models/logreg 
+      reports_dir=reports
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: models/logreg
+      hash: md5
+      md5: 64a6858e6ed7e354134b25cdf9b4dc05.dir
+      size: 18863151
+      nfiles: 3
+    - path: src/newsclf/evaluate.py
+      hash: md5
+      md5: c06f2aacf282b66cd32aad22806727d8
+      size: 2551
+    outs:
+    - path: reports/figures/logreg
+      hash: md5
+      md5: ba3d7fbddf1e2c279d08f238a276ed8a.dir
+      size: 595506
+      nfiles: 3
+    - path: reports/metrics/logreg.json
+      hash: md5
+      md5: dbf2a9d72cc7eaa0d8860cd23c107cd8
+      size: 291
+    - path: reports/plots/logreg/confusion.csv
+      hash: md5
+      md5: 8b5554044e9cd04f10467ce4e2f9afd7
+      size: 9026
+  evaluate@naive_bayes:
+    cmd: python -m newsclf.evaluate model=naive_bayes 
+      output_dir=models/naive_bayes reports_dir=reports
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: models/naive_bayes
+      hash: md5
+      md5: 2a7085084d5879862c2c68ff30973fc8.dir
+      size: 29920672
+      nfiles: 3
+    - path: src/newsclf/evaluate.py
+      hash: md5
+      md5: c06f2aacf282b66cd32aad22806727d8
+      size: 2551
+    outs:
+    - path: reports/figures/naive_bayes
+      hash: md5
+      md5: 379054680ccf0c2c9f879a9612d63bb4.dir
+      size: 624819
+      nfiles: 3
+    - path: reports/metrics/naive_bayes.json
+      hash: md5
+      md5: 0a5cca597cae299c18b594cddcc3c598
+      size: 292
+    - path: reports/plots/naive_bayes/confusion.csv
+      hash: md5
+      md5: 505b8508197fd5f02def5b7024b63fae
+      size: 9023
+  evaluate@lstm:
+    cmd: python -m newsclf.evaluate model=lstm output_dir=models/lstm 
+      reports_dir=reports
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1fa64c5e2aeda5d7b110e7d9bab1e3db.dir
+      size: 3335660
+      nfiles: 2
+    - path: models/lstm
+      hash: md5
+      md5: 91e9f50a1c76892e7fc47ed7ebd42922.dir
+      size: 24630589
+      nfiles: 3
+    - path: src/newsclf/evaluate.py
+      hash: md5
+      md5: c06f2aacf282b66cd32aad22806727d8
+      size: 2551
+    outs:
+    - path: reports/figures/lstm
+      hash: md5
+      md5: d54baad3ead4a2b418a116a584838a04.dir
+      size: 609557
+      nfiles: 3
+    - path: reports/metrics/lstm.json
+      hash: md5
+      md5: e4d14aff2f0ffa9e8ed6c039a0ba6c6a
+      size: 298
+    - path: reports/plots/lstm/confusion.csv
+      hash: md5
+      md5: 20eb265799bee8ae0485200226e82615
+      size: 9043
