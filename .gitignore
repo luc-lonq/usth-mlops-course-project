@@ -1,0 +1,37 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+.env
+
+# data
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*.dvc
+!data/raw/.gitignore
+data/processed/
+*.pkl
+*.joblib
+
+# experiment tracking and artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+outputs/
+multirun/
+models/
+
+.nltk_data/
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
