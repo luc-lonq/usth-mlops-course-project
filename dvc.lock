@@ -103,8 +103,8 @@ stages:
       size: 3245
     - path: src/newsclf/train.py
       hash: md5
-      md5: 12389057448bcddc655a01ce98adf34a
-      size: 835
+      md5: 54f0fe274920f7548bf27fdf7e704cc2
+      size: 923
     params:
       conf/config.yaml:
         seed: 42
@@ -138,8 +138,8 @@ stages:
       size: 3245
     - path: src/newsclf/train.py
       hash: md5
-      md5: 12389057448bcddc655a01ce98adf34a
-      size: 835
+      md5: 54f0fe274920f7548bf27fdf7e704cc2
+      size: 923
     params:
       conf/config.yaml:
         seed: 42
@@ -172,8 +172,8 @@ stages:
       size: 3245
     - path: src/newsclf/train.py
       hash: md5
-      md5: 12389057448bcddc655a01ce98adf34a
-      size: 835
+      md5: 54f0fe274920f7548bf27fdf7e704cc2
+      size: 923
     params:
       conf/config.yaml:
         seed: 42
@@ -192,7 +192,7 @@ stages:
     outs:
     - path: models/lstm
       hash: md5
-      md5: 91e9f50a1c76892e7fc47ed7ebd42922.dir
+      md5: 8961c950b7f94ac61cfe5ef613df5e81.dir
       size: 24630589
       nfiles: 3
   evaluate@logreg:
@@ -215,8 +215,8 @@ stages:
       size: 2623
     - path: src/newsclf/tracking.py
       hash: md5
-      md5: 745ba4830acafe88c7c3985e34c6a0e6
-      size: 2854
+      md5: c3ce0f06b9cf569ff96ecca4d645cbfb
+      size: 2936
     outs:
     - path: reports/figures/logreg
       hash: md5
@@ -251,8 +251,8 @@ stages:
       size: 2623
     - path: src/newsclf/tracking.py
       hash: md5
-      md5: 745ba4830acafe88c7c3985e34c6a0e6
-      size: 2854
+      md5: c3ce0f06b9cf569ff96ecca4d645cbfb
+      size: 2936
     outs:
     - path: reports/figures/naive_bayes
       hash: md5
@@ -278,7 +278,7 @@ stages:
       nfiles: 2
     - path: models/lstm
       hash: md5
-      md5: 91e9f50a1c76892e7fc47ed7ebd42922.dir
+      md5: 8961c950b7f94ac61cfe5ef613df5e81.dir
       size: 24630589
       nfiles: 3
     - path: src/newsclf/evaluate.py
@@ -287,8 +287,8 @@ stages:
       size: 2623
     - path: src/newsclf/tracking.py
       hash: md5
-      md5: 745ba4830acafe88c7c3985e34c6a0e6
-      size: 2854
+      md5: c3ce0f06b9cf569ff96ecca4d645cbfb
+      size: 2936
     outs:
     - path: reports/figures/lstm
       hash: md5
