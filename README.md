@@ -37,7 +37,7 @@ dvc pull
 | `data-v1` | the original file, 2,225 articles |
 | `data-v2` | without the repeated texts, 2,124 articles (`scripts/make_data_v2.py`) |
 
-To switch version: `git checkout data-v1 && dvc checkout`.
+To switch version: `git checkout data-v1 && dvc pull`. To come back: `git switch main && dvc checkout`.
 
 ## Rebuild everything
 
