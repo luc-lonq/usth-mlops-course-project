@@ -35,7 +35,9 @@ def log_run(cfg, metrics: dict, figures: Path) -> None:
     if cfg.model.name == "lstm":
         del params["features"]  # the LSTM does not use TF-IDF
 
-    with mlflow.start_run(run_name=os.environ.get("DVC_EXP_NAME") or cfg.model.name):
+    # Set by "dvc exp run -n <name>".
+    experiment = os.environ.get("DVC_EXP_NAME", "")
+    with mlflow.start_run(run_name=f"{cfg.model.name} {experiment}".strip()):
         mlflow.log_params(flatten(params))
         mlflow.set_tags(
             {
