@@ -43,7 +43,7 @@ To switch version: `git checkout data-v1 && dvc checkout`.
 
 ```bash
 dvc repro            # runs only the stages whose inputs changed
-dvc repro --force    # runs everything again (2 to 5 minutes on a laptop CPU)
+dvc repro --force    # runs everything again
 dvc metrics show     # results of the three models
 ```
 
@@ -64,3 +64,13 @@ python -m newsclf.train model=lstm
 
 Each run is saved in its own folder, under `outputs/` or `multirun/`, with its resolved configuration
 in `.hydra/`.
+
+## Experiments
+
+```bash
+bash scripts/experiments.sh
+dvc exp show --only-changed
+```
+
+Each experiment changes one setting and creates its own MLflow runs. The best settings are chosen on
+the validation accuracy (`val_accuracy`), never on the test set.
