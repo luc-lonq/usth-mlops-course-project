@@ -20,6 +20,9 @@ make up      # http://localhost:5000
 make down
 ```
 
+`dvc repro` creates one MLflow run per trained model. If the server is not running, the runs go to a
+local file instead. To read it: `mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001`.
+
 ## Get the data
 
 The data is not in Git. Unzip the DVC remote folder, declare its path, then pull:

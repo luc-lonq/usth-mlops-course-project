@@ -59,6 +59,7 @@ stages:
         - data/processed
         - models/${item}
         - src/newsclf/evaluate.py
+        - src/newsclf/tracking.py
       outs:
         - reports/figures/${item}
       metrics:

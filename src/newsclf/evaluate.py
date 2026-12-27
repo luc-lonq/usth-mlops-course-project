@@ -12,6 +12,7 @@ from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score
 from wordcloud import WordCloud
 
 from newsclf.models import predict
+from newsclf.tracking import log_run
 
 log = logging.getLogger(__name__)
 
@@ -63,6 +64,7 @@ def main(cfg) -> None:
         ax.axis("off")
     plt.savefig(figures / "wordclouds.png", dpi=100, bbox_inches="tight")
     plt.close()
+    log_run(cfg, metrics, figures)
     log.info("%s accuracy=%.4f macro_f1=%.4f", name, metrics["accuracy"], metrics["macro_f1"])
 
 
