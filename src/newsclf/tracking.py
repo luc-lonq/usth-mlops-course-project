@@ -1,7 +1,53 @@
+"""Send the results of a model to MLflow, with what is needed to find its code and data again."""
+
 import hashlib
+import logging
+import os
 import re
 import subprocess
 from pathlib import Path
+from urllib.request import urlopen
+
+import mlflow
+from omegaconf import OmegaConf
+
+log = logging.getLogger(__name__)
+
+
+def connect(cfg) -> None:
+    """Use the MLflow server, or a local file when the server does not answer."""
+    uri = cfg.tracking_uri
+    try:
+        urlopen(f"{uri}/health", timeout=2).close()
+    except OSError:
+        log.warning("No MLflow server at %s: using %s", uri, cfg.fallback_uri)
+        uri = cfg.fallback_uri
+    mlflow.set_tracking_uri(uri)
+    mlflow.set_experiment(cfg.experiment)
+
+
+def log_run(cfg, metrics: dict, figures: Path) -> None:
+    """Create one MLflow run: parameters, tags, metrics, figures and model."""
+    connect(cfg.mlflow)
+    params = OmegaConf.to_container(cfg, resolve=True)
+    for section in ("mlflow", "output_dir", "reports_dir"):
+        del params[section]
+    if cfg.model.name == "lstm":
+        del params["features"]  # the LSTM does not use TF-IDF
+
+    with mlflow.start_run(run_name=os.environ.get("DVC_EXP_NAME") or cfg.model.name):
+        mlflow.log_params(flatten(params))
+        mlflow.set_tags(
+            {
+                "git_sha": git_sha(),
+                "git_dirty": git_dirty(),
+                "data_md5": data_hash(cfg.data.raw_path),
+            }
+        )
+        mlflow.log_metrics(flatten(metrics))
+        mlflow.log_text(OmegaConf.to_yaml(cfg, resolve=True), "config.yaml")
+        mlflow.log_artifacts(figures, "figures")
+        mlflow.log_artifacts(cfg.output_dir, "model")
 
 
 def git_sha() -> str:
@@ -10,6 +56,14 @@ def git_sha() -> str:
         return out.decode().strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return "no-git"
+
+
+def git_dirty() -> bool:
+    """True when the code or the settings differ from the commit in git_sha."""
+    out = subprocess.run(
+        ["git", "status", "--porcelain", "--", "src", "conf"], capture_output=True, text=True
+    )
+    return bool(out.stdout.strip())
 
 
 def data_hash(path: str) -> str:
