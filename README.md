@@ -50,6 +50,16 @@ dvc metrics show     # results of the three models
 The stages are in `dvc.yaml`: `prepare`, `features`, `train` and `evaluate`. The metrics and figures
 are in `reports/`.
 
+## BERT
+
+BERT needs a GPU, so it is trained once in `notebooks/bert_colab.ipynb`, outside the DVC pipeline. Its
+model is too large and is not in the DVC remote. Only its predictions are kept, in `reports/bert/`.
+To compute its metrics and log them in MLflow:
+
+```bash
+python -m newsclf.evaluate model=bert output_dir=reports/bert reports_dir=reports
+```
+
 ## Configuration
 
 Every parameter is in `conf/` (Hydra), with one file per model. Change a value from the command line:
