@@ -1,0 +1,7 @@
+name: bert
+pretrained: bert-base-uncased
+max_len: 256
+epochs: 3
+batch_size: 16
+learning_rate: 2.0e-5
+val_size: 0.1

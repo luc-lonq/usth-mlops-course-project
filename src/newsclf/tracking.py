@@ -32,8 +32,10 @@ def log_run(cfg, metrics: dict, figures: Path) -> None:
     params = OmegaConf.to_container(cfg, resolve=True)
     for section in ("mlflow", "output_dir", "reports_dir"):
         del params[section]
-    if cfg.model.name == "lstm":
-        del params["features"]  # the LSTM does not use TF-IDF
+    if cfg.model.name in ("lstm", "bert"):
+        del params["features"]  # they do not use TF-IDF
+    if cfg.model.name == "bert":
+        del params["preprocess"]  # BERT reads the raw text
 
     # Set by "dvc exp run -n <name>".
     experiment = os.environ.get("DVC_EXP_NAME", "")

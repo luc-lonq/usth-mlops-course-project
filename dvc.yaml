@@ -70,3 +70,7 @@ stages:
             template: confusion
             x: actual
             y: predicted
+
+# BERT is trained outside the pipeline.
+metrics:
+  - reports/metrics/bert.json

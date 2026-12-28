@@ -21,7 +21,14 @@ log = logging.getLogger(__name__)
 def main(cfg) -> None:
     name, labels = cfg.model.name, list(cfg.data.labels)
     test = pd.read_csv(Path(cfg.data.processed_dir) / "test.csv")
-    actual, predicted = test["category"], predict(cfg, test["text"])
+    actual = test["category"]
+    if name == "bert":  # trained on Colab, only its predictions are in the repository
+        saved = pd.read_csv(Path(cfg.output_dir) / "predictions.csv")
+        if list(saved["actual"]) != list(actual):
+            raise ValueError("The BERT predictions were made on another test set")
+        predicted = saved["predicted"]
+    else:
+        predicted = predict(cfg, test["text"])
 
     reports = Path(cfg.reports_dir)
     figures, plots = reports / "figures" / name, reports / "plots" / name
