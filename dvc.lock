@@ -211,12 +211,12 @@ stages:
       nfiles: 3
     - path: src/newsclf/evaluate.py
       hash: md5
-      md5: 908d60a99b397b61c4bb2b8e59a5cfff
-      size: 2623
+      md5: 7e949c1cef500f87f4bb446acc48d73f
+      size: 2970
     - path: src/newsclf/tracking.py
       hash: md5
-      md5: c3ce0f06b9cf569ff96ecca4d645cbfb
-      size: 2936
+      md5: 96b18b107b2a14cc881a6e4ec3a79156
+      size: 3033
     outs:
     - path: reports/figures/logreg
       hash: md5
@@ -247,12 +247,12 @@ stages:
       nfiles: 3
     - path: src/newsclf/evaluate.py
       hash: md5
-      md5: 908d60a99b397b61c4bb2b8e59a5cfff
-      size: 2623
+      md5: 7e949c1cef500f87f4bb446acc48d73f
+      size: 2970
     - path: src/newsclf/tracking.py
       hash: md5
-      md5: c3ce0f06b9cf569ff96ecca4d645cbfb
-      size: 2936
+      md5: 96b18b107b2a14cc881a6e4ec3a79156
+      size: 3033
     outs:
     - path: reports/figures/naive_bayes
       hash: md5
@@ -283,12 +283,12 @@ stages:
       nfiles: 3
     - path: src/newsclf/evaluate.py
       hash: md5
-      md5: 908d60a99b397b61c4bb2b8e59a5cfff
-      size: 2623
+      md5: 7e949c1cef500f87f4bb446acc48d73f
+      size: 2970
     - path: src/newsclf/tracking.py
       hash: md5
-      md5: c3ce0f06b9cf569ff96ecca4d645cbfb
-      size: 2936
+      md5: 96b18b107b2a14cc881a6e4ec3a79156
+      size: 3033
     outs:
     - path: reports/figures/lstm
       hash: md5
